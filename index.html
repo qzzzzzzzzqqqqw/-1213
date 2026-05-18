@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ПакПро — профессиональное упаковочное оборудование и расходные материалы. Флоу-пак, вакуумные упаковщики, запайщики лотков. Оптовые поставки по всей России.">
+<meta name="keywords" content="упаковочное оборудование, флоу-пак, вакуумный упаковщик, запайщик лотков, расходные материалы для упаковки">
+<title>ПакПро — Упаковочное оборудование и расходные материалы</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --c-primary: #0F2137;
+  --c-accent: #E8480A;
+  --c-accent2: #FF6B35;
+  --c-light: #F4F1EC;
+  --c-white: #FFFFFF;
+  --c-gray: #6B7280;
+  --c-gray-light: #E5E7EB;
+  --c-dark: #1A1A2E;
+  --c-text: #1C1917;
+  --c-text-muted: #78716C;
+  --c-border: rgba(15,33,55,0.12);
+  --c-success: #059669;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 16px rgba(0,0,0,0.1);
+  --shadow-lg: 0 16px 48px rgba(0,0,0,0.15);
+  --radius: 12px;
+  --radius-sm: 6px;
+  --font: 'Geologica', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font);
+  color: var(--c-text);
+  background: var(--c-white);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: var(--font); }
+input, textarea, select { font-family: var(--font); }
+
+/* ─── UTILITY ─── */
+.container { max-width: 1260px; margin: 0 auto; padding: 0 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* ─── PAGES ─── */
+.page { display: none; }
+.page.active { display: block; }
+
+/* ─── HEADER ─── */
+header {
+  position: sticky; top: 0; z-index: 1000;
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--c-border);
+}
+.header-top {
+  background: var(--c-primary);
+  padding: 8px 0;
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+}
+.header-top .container {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.header-top a { color: rgba(255,255,255,0.9); transition: color .2s; }
+.header-top a:hover { color: var(--c-accent2); }
+.header-main { padding: 14px 0; }
+.header-main .container {
+  display: flex; align-items: center; gap: 32px; justify-content: space-between;
+}
+.logo {
+  display: flex; align-items: center; gap: 10px; flex-shrink: 0;
+  font-weight: 800; font-size: 22px; letter-spacing: -0.5px; color: var(--c-primary);
+}
+.logo-icon {
+  width: 38px; height: 38px; background: var(--c-accent);
+  border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  color: white; font-size: 18px; font-weight: 800;
+}
+.logo-accent { color: var(--c-accent); }
+
+nav { display: flex; align-items: center; gap: 4px; }
+nav a {
+  padding: 8px 14px; border-radius: var(--radius-sm); font-size: 14px;
+  font-weight: 500; color: var(--c-text); transition: all .2s; white-space: nowrap;
+}
+nav a:hover, nav a.active { background: var(--c-light); color: var(--c-primary); }
+
+.header-actions { display: flex; align-items: center; gap: 12px; }
+
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 22px; border-radius: var(--radius-sm); font-size: 14px;
+  font-weight: 600; border: none; transition: all .2s; white-space: nowrap;
+}
+.btn-primary {
+  background: var(--c-accent); color: white;
+}
+.btn-primary:hover { background: #c93a06; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(232,72,10,0.3); }
+.btn-outline {
+  background: transparent; color: var(--c-primary);
+  border: 1.5px solid var(--c-primary);
+}
+.btn-outline:hover { background: var(--c-primary); color: white; }
+.btn-sm { padding: 7px 16px; font-size: 13px; }
+.btn-lg { padding: 14px 32px; font-size: 16px; border-radius: var(--radius); }
+
+.phone-btn {
+  display: flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 17px; color: var(--c-primary);
+}
+.phone-btn span { font-size: 12px; color: var(--c-text-muted); font-weight: 400; }
+
+.burger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; padding: 8px; cursor: pointer;
+}
+.burger span { width: 24px; height: 2px; background: var(--c-primary); border-radius: 2px; transition: .3s; }
+
+.mobile-menu {
+  display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: var(--c-white); z-index: 2000; flex-direction: column;
+  padding: 24px; overflow-y: auto;
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu nav { flex-direction: column; width: 100%; }
+.mobile-menu nav a { font-size: 18px; padding: 14px 0; border-bottom: 1px solid var(--c-gray-light); }
+.mobile-close {
+  align-self: flex-end; background: none; border: none;
+  font-size: 28px; color: var(--c-primary); margin-bottom: 24px;
+}
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--c-primary);
+  min-height: 85vh; display: flex; align-items: center;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 64px; align-items: center; padding: 80px 0;
+  position: relative; z-index: 1;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(232,72,10,0.15); color: #FF8A5C;
+  border: 1px solid rgba(232,72,10,0.3);
+  padding: 6px 14px; border-radius: 100px; font-size: 12px;
+  font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase;
+  margin-bottom: 24px;
+}
+.hero-badge::before { content: '●'; font-size: 8px; }
+.hero h1 {
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 800; color: white;
+  line-height: 1.15; letter-spacing: -1px; margin-bottom: 20px;
+}
+.hero h1 em { color: var(--c-accent2); font-style: normal; }
+.hero p {
+  font-size: 17px; color: rgba(255,255,255,0.7);
+  max-width: 480px; margin-bottom: 36px; line-height: 1.7;
+}
+.hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+.hero-stats { display: flex; gap: 32px; }
+.hero-stat { }
+.hero-stat-num {
+  font-size: 2rem; font-weight: 800; color: white;
+  font-family: var(--font-mono);
+}
+.hero-stat-label { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+.hero-visual {
+  position: relative;
+}
+.hero-img-wrap {
+  position: relative; border-radius: 20px; overflow: hidden;
+  aspect-ratio: 4/3;
+  background: linear-gradient(135deg, #1a3a5c 0%, #0d1e30 100%);
+  display: flex; align-items: center; justify-content: center;
+}
+.hero-img-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 20px; }
+.hero-img-placeholder {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 16px; color: rgba(255,255,255,0.3);
+}
+.hero-card {
+  position: absolute; bottom: -20px; left: -24px;
+  background: white; border-radius: 14px; padding: 16px 20px;
+  box-shadow: var(--shadow-lg);
+  display: flex; align-items: center; gap: 12px;
+}
+.hero-card-icon {
+  width: 44px; height: 44px; background: rgba(232,72,10,0.1);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+.hero-card-text strong { display: block; font-weight: 700; font-size: 14px; }
+.hero-card-text span { font-size: 12px; color: var(--c-text-muted); }
+
+/* ─── SECTION HEADERS ─── */
+.section-header { margin-bottom: 48px; }
+.section-header.center { text-align: center; }
+.section-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--c-accent);
+  margin-bottom: 12px;
+}
+.section-tag::before { content: '—'; color: var(--c-accent); }
+h2.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: 800; color: var(--c-primary);
+  letter-spacing: -0.5px; line-height: 1.2;
+}
+.section-subtitle {
+  font-size: 16px; color: var(--c-text-muted); max-width: 560px;
+  margin-top: 12px; line-height: 1.7;
+}
+
+/* ─── CATEGORIES ─── */
+.categories-section { padding: 80px 0; background: var(--c-light); }
+.cat-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+.cat-card {
+  background: white; border-radius: 16px; padding: 28px 24px;
+  border: 1px solid var(--c-border); cursor: pointer;
+  transition: all .25s; position: relative; overflow: hidden;
+}
+.cat-card::after {
+  content: ''; position: absolute; inset: 0;
+  background: var(--c-primary); opacity: 0; transition: .25s;
+}
+.cat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--c-accent); }
+.cat-card:hover::after { opacity: 0.03; }
+.cat-icon {
+  width: 52px; height: 52px; border-radius: 12px;
+  background: rgba(232,72,10,0.1); margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.cat-card h3 { font-size: 15px; font-weight: 700; color: var(--c-primary); margin-bottom: 6px; }
+.cat-card p { font-size: 13px; color: var(--c-text-muted); line-height: 1.5; }
+.cat-count {
+  position: absolute; top: 20px; right: 20px;
+  font-size: 11px; font-weight: 700; color: var(--c-accent);
+  background: rgba(232,72,10,0.08); padding: 3px 8px; border-radius: 100px;
+}
+
+/* ─── PRODUCTS ─── */
+.products-section { padding: 80px 0; }
+.products-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; }
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+}
+.product-card {
+  background: white; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--c-border); cursor: pointer;
+  transition: all .25s;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.product-img {
+  height: 200px; overflow: hidden; position: relative;
+  background: linear-gradient(135deg, #f0ede8 0%, #e8e4de 100%);
+}
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+.product-card:hover .product-img img { transform: scale(1.04); }
+.product-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--c-accent); color: white;
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.product-body { padding: 20px; }
+.product-cat { font-size: 11px; color: var(--c-accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.product-name { font-size: 15px; font-weight: 700; color: var(--c-primary); margin-bottom: 8px; line-height: 1.4; }
+.product-spec { font-size: 12px; color: var(--c-text-muted); margin-bottom: 16px; }
+.product-footer { display: flex; align-items: center; justify-content: space-between; }
+.product-price { font-size: 13px; color: var(--c-text-muted); }
+.product-price strong { font-size: 17px; color: var(--c-primary); font-weight: 800; display: block; }
+
+/* ─── WHY US ─── */
+.why-section { padding: 80px 0; background: var(--c-primary); }
+.why-section .section-tag { color: var(--c-accent2); }
+.why-section .section-title { color: white; }
+.why-section .section-subtitle { color: rgba(255,255,255,0.6); }
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 24px; margin-top: 48px;
+}
+.why-card {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 28px;
+  transition: all .25s;
+}
+.why-card:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+.why-num {
+  font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+  color: rgba(255,255,255,0.3); margin-bottom: 16px; letter-spacing: 1px;
+}
+.why-icon {
+  font-size: 28px; margin-bottom: 16px;
+}
+.why-card h3 { font-size: 16px; font-weight: 700; color: white; margin-bottom: 10px; }
+.why-card p { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+/* ─── CTA FORM ─── */
+.cta-section { padding: 80px 0; background: var(--c-light); }
+.cta-wrap {
+  background: white; border-radius: 24px; overflow: hidden;
+  box-shadow: var(--shadow-lg); display: grid; grid-template-columns: 1fr 1fr;
+}
+.cta-left {
+  background: var(--c-accent); padding: 56px 48px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.cta-left h2 { font-size: 2rem; font-weight: 800; color: white; line-height: 1.2; margin-bottom: 20px; }
+.cta-left p { color: rgba(255,255,255,0.8); font-size: 15px; line-height: 1.7; }
+.cta-features { margin-top: 32px; display: flex; flex-direction: column; gap: 12px; }
+.cta-feature { display: flex; align-items: center; gap: 10px; color: white; font-size: 14px; }
+.cta-feature::before { content: '✓'; width: 22px; height: 22px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+.cta-right { padding: 56px 48px; }
+.cta-right h3 { font-size: 1.4rem; font-weight: 700; color: var(--c-primary); margin-bottom: 8px; }
+.cta-right p { color: var(--c-text-muted); font-size: 14px; margin-bottom: 28px; }
+
+/* ─── FORMS ─── */
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--c-primary); margin-bottom: 7px; }
+.form-group input, .form-group textarea, .form-group select {
+  width: 100%; padding: 12px 16px; border: 1.5px solid var(--c-gray-light);
+  border-radius: var(--radius-sm); font-size: 14px; color: var(--c-text);
+  background: white; outline: none; transition: border-color .2s;
+}
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+  border-color: var(--c-accent);
+}
+.form-group textarea { min-height: 100px; resize: vertical; }
+.form-privacy {
+  font-size: 12px; color: var(--c-text-muted); margin-top: 12px;
+  line-height: 1.5;
+}
+.form-privacy a { color: var(--c-accent); }
+.form-success {
+  display: none; text-align: center; padding: 32px;
+  background: rgba(5,150,105,0.05); border-radius: var(--radius);
+  border: 1px solid rgba(5,150,105,0.2);
+}
+.form-success.show { display: block; }
+.form-success-icon { font-size: 40px; margin-bottom: 12px; }
+.form-success h4 { color: var(--c-success); font-size: 18px; margin-bottom: 8px; }
+.form-success p { color: var(--c-text-muted); font-size: 14px; }
+
+/* ─── CATALOG PAGE ─── */
+.catalog-hero {
+  background: var(--c-primary); padding: 56px 0 40px;
+}
+.catalog-hero h1 { font-size: 2.2rem; font-weight: 800; color: white; margin-bottom: 8px; }
+.catalog-hero p { color: rgba(255,255,255,0.6); font-size: 15px; }
+.catalog-layout {
+  display: grid; grid-template-columns: 280px 1fr;
+  gap: 32px; padding: 40px 0 80px; align-items: start;
+}
+.catalog-sidebar {
+  position: sticky; top: 80px;
+}
+.filter-block {
+  background: white; border: 1px solid var(--c-border);
+  border-radius: var(--radius); padding: 20px; margin-bottom: 16px;
+}
+.filter-block h4 {
+  font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--c-primary); margin-bottom: 14px;
+}
+.filter-option {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 0; cursor: pointer; border-radius: 6px;
+  transition: .15s;
+}
+.filter-option input[type=checkbox] {
+  width: 16px; height: 16px; accent-color: var(--c-accent); flex-shrink: 0;
+}
+.filter-option label {
+  font-size: 14px; color: var(--c-text); cursor: pointer; flex: 1;
+}
+.filter-option .count { font-size: 12px; color: var(--c-text-muted); }
+.price-range { display: flex; gap: 10px; align-items: center; }
+.price-range input {
+  width: 100%; padding: 9px 12px; border: 1.5px solid var(--c-gray-light);
+  border-radius: 6px; font-size: 14px;
+}
+
+/* Smart Search */
+.search-wrap { position: relative; margin-bottom: 24px; }
+.search-input-wrap {
+  display: flex; align-items: center; gap: 0;
+  background: white; border: 2px solid var(--c-border);
+  border-radius: var(--radius); overflow: hidden; transition: border-color .2s;
+}
+.search-input-wrap:focus-within { border-color: var(--c-accent); }
+.search-icon {
+  padding: 0 16px; color: var(--c-text-muted); font-size: 20px; flex-shrink: 0;
+}
+#search-input {
+  flex: 1; padding: 14px 0; border: none; outline: none;
+  font-size: 15px; background: transparent;
+}
+.search-clear {
+  padding: 0 16px; background: none; border: none;
+  color: var(--c-text-muted); font-size: 18px; cursor: pointer;
+  display: none;
+}
+.search-dropdown {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 100;
+  background: white; border: 1px solid var(--c-border);
+  border-top: none; border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: var(--shadow-md); max-height: 480px; overflow-y: auto;
+  display: none;
+}
+.search-dropdown.open { display: block; }
+.search-section-title {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--c-text-muted); padding: 12px 16px 8px;
+  border-top: 1px solid var(--c-gray-light);
+}
+.search-section-title:first-child { border-top: none; }
+.search-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 16px; cursor: pointer; transition: .15s;
+}
+.search-item:hover { background: var(--c-light); }
+.search-item-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--c-light); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+}
+.search-item-text { flex: 1; }
+.search-item-name { font-size: 14px; font-weight: 600; color: var(--c-primary); }
+.search-item-sub { font-size: 12px; color: var(--c-text-muted); }
+.search-item mark { background: rgba(232,72,10,0.15); color: var(--c-accent); padding: 0 2px; border-radius: 2px; font-style: normal; }
+.search-tip {
+  padding: 10px 16px; font-size: 13px; color: var(--c-text-muted);
+  border-top: 1px solid var(--c-gray-light);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.catalog-toolbar {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 20px; gap: 12px;
+}
+.catalog-count { font-size: 14px; color: var(--c-text-muted); }
+.catalog-count strong { color: var(--c-primary); }
+.sort-select {
+  padding: 8px 14px; border: 1.5px solid var(--c-gray-light);
+  border-radius: var(--radius-sm); font-size: 14px; background: white;
+}
+
+/* ─── PRODUCT PAGE ─── */
+.product-page { padding: 40px 0 80px; }
+.breadcrumb {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--c-text-muted); margin-bottom: 32px;
+}
+.breadcrumb a { color: var(--c-text-muted); }
+.breadcrumb a:hover { color: var(--c-accent); }
+.breadcrumb span { font-size: 10px; }
+.product-layout {
+  display: grid; grid-template-columns: 1fr 380px;
+  gap: 48px; align-items: start;
+}
+.product-gallery { position: sticky; top: 100px; }
+.product-main-img {
+  border-radius: 16px; overflow: hidden; aspect-ratio: 4/3;
+  background: var(--c-light); margin-bottom: 12px;
+}
+.product-main-img img { width: 100%; height: 100%; object-fit: cover; }
+.product-thumbs { display: flex; gap: 10px; }
+.product-thumb {
+  width: 72px; height: 72px; border-radius: 8px; overflow: hidden;
+  border: 2px solid transparent; cursor: pointer; transition: .2s;
+  background: var(--c-light);
+}
+.product-thumb.active, .product-thumb:hover { border-color: var(--c-accent); }
+.product-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+.product-info {}
+.product-info-cat { font-size: 12px; color: var(--c-accent); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
+.product-info h1 { font-size: 1.8rem; font-weight: 800; color: var(--c-primary); line-height: 1.2; margin-bottom: 12px; }
+.product-rating { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; }
+.stars { color: #F59E0B; font-size: 15px; }
+.product-short-desc { font-size: 15px; color: var(--c-text-muted); line-height: 1.7; margin-bottom: 28px; }
+.product-price-block { margin-bottom: 28px; }
+.price-label { font-size: 13px; color: var(--c-text-muted); }
+.price-main { font-size: 2rem; font-weight: 800; color: var(--c-primary); font-family: var(--font-mono); }
+.price-note { font-size: 12px; color: var(--c-text-muted); margin-top: 4px; }
+
+.product-actions { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.product-actions .btn { width: 100%; justify-content: center; }
+.btn-whatsapp { background: #25D366; color: white; border: none; }
+.btn-whatsapp:hover { background: #1da851; }
+.btn-telegram { background: #229ED9; color: white; border: none; }
+.btn-telegram:hover { background: #1a85b8; }
+.btn-actions-row { display: flex; gap: 10px; }
+.btn-actions-row .btn { flex: 1; }
+
+.product-features { margin-bottom: 28px; }
+.product-features h4 { font-size: 14px; font-weight: 700; color: var(--c-primary); margin-bottom: 12px; }
+.features-list { display: flex; flex-direction: column; gap: 8px; }
+.feature-item { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+.feature-item::before { content: '✓'; color: var(--c-success); font-weight: 700; flex-shrink: 0; }
+
+.product-tabs { margin-top: 48px; border-top: 1px solid var(--c-gray-light); padding-top: 32px; }
+.tabs-nav { display: flex; gap: 0; margin-bottom: 32px; border-bottom: 1px solid var(--c-gray-light); }
+.tab-btn {
+  padding: 12px 24px; background: none; border: none; font-size: 15px;
+  font-weight: 600; color: var(--c-text-muted); cursor: pointer;
+  border-bottom: 3px solid transparent; margin-bottom: -1px; transition: .2s;
+}
+.tab-btn.active { color: var(--c-accent); border-bottom-color: var(--c-accent); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+.specs-table { width: 100%; border-collapse: collapse; }
+.specs-table tr { border-bottom: 1px solid var(--c-gray-light); }
+.specs-table td { padding: 12px 16px; font-size: 14px; }
+.specs-table td:first-child { color: var(--c-text-muted); width: 45%; background: var(--c-light); }
+.specs-table td:last-child { font-weight: 600; color: var(--c-primary); }
+
+/* ─── ABOUT ─── */
+.about-hero {
+  background: var(--c-primary); padding: 80px 0 64px;
+}
+.about-hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.about-hero h1 { font-size: 2.4rem; font-weight: 800; color: white; line-height: 1.2; margin-bottom: 20px; }
+.about-hero p { color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1.7; }
+.about-visual {
+  background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px; padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+}
+.about-stat-card {
+  background: rgba(255,255,255,0.07); border-radius: 12px; padding: 20px;
+  text-align: center;
+}
+.about-stat-card .num { font-size: 2rem; font-weight: 800; color: var(--c-accent2); font-family: var(--font-mono); }
+.about-stat-card .lbl { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+.about-content { padding: 80px 0; }
+.about-content .container { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-text h2 { font-size: 1.8rem; font-weight: 800; color: var(--c-primary); margin-bottom: 20px; }
+.about-text p { font-size: 15px; color: var(--c-text-muted); line-height: 1.7; margin-bottom: 16px; }
+.cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.cert-card {
+  background: var(--c-light); border-radius: var(--radius); padding: 20px; text-align: center;
+}
+.cert-card .icon { font-size: 28px; margin-bottom: 8px; }
+.cert-card p { font-size: 12px; color: var(--c-text-muted); }
+
+.team-section { padding: 0 0 80px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; margin-top: 40px; }
+.team-card { background: white; border: 1px solid var(--c-border); border-radius: var(--radius); overflow: hidden; }
+.team-avatar {
+  height: 180px; background: linear-gradient(135deg, var(--c-primary) 0%, #1e3a5f 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px;
+}
+.team-info { padding: 16px; }
+.team-info strong { display: block; font-size: 15px; font-weight: 700; color: var(--c-primary); }
+.team-info span { font-size: 13px; color: var(--c-text-muted); }
+
+/* ─── CONTACTS ─── */
+.contacts-section { padding: 40px 0 80px; }
+.contacts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.contact-info h2 { font-size: 1.8rem; font-weight: 800; color: var(--c-primary); margin-bottom: 32px; }
+.contact-items { display: flex; flex-direction: column; gap: 20px; margin-bottom: 32px; }
+.contact-item { display: flex; gap: 16px; align-items: flex-start; }
+.contact-item-icon {
+  width: 44px; height: 44px; background: rgba(232,72,10,0.08);
+  border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0; color: var(--c-accent);
+}
+.contact-item-text strong { display: block; font-size: 14px; font-weight: 700; color: var(--c-primary); margin-bottom: 3px; }
+.contact-item-text span { font-size: 14px; color: var(--c-text-muted); }
+.contact-item-text a { color: var(--c-accent); font-weight: 600; }
+.map-placeholder {
+  height: 300px; background: var(--c-light); border-radius: var(--radius);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; color: var(--c-text-muted); border: 1px solid var(--c-border);
+}
+.social-links { display: flex; gap: 12px; margin-top: 24px; }
+.social-btn {
+  width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--c-gray-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; transition: all .2s; text-decoration: none;
+  background: white;
+}
+.social-btn:hover { border-color: var(--c-accent); background: rgba(232,72,10,0.05); }
+
+/* ─── ADMIN CMS ─── */
+.admin-wrap {
+  min-height: 100vh; display: grid; grid-template-columns: 240px 1fr;
+  background: #F7F8FA;
+}
+.admin-sidebar {
+  background: var(--c-primary); padding: 0;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.admin-logo {
+  padding: 20px 24px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-weight: 800; font-size: 18px; color: white;
+  display: flex; align-items: center; gap: 8px;
+}
+.admin-nav { padding: 16px 12px; }
+.admin-nav-section {
+  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: rgba(255,255,255,0.35);
+  padding: 12px 12px 8px;
+}
+.admin-nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; font-size: 14px;
+  color: rgba(255,255,255,0.7); transition: all .2s; margin-bottom: 2px;
+}
+.admin-nav a:hover, .admin-nav a.active {
+  background: rgba(255,255,255,0.1); color: white;
+}
+.admin-nav a .icon { width: 18px; text-align: center; }
+
+.admin-main { padding: 32px; overflow-y: auto; }
+.admin-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px;
+}
+.admin-header h1 { font-size: 1.5rem; font-weight: 800; color: var(--c-primary); }
+.admin-stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px;
+}
+.admin-stat {
+  background: white; border-radius: var(--radius); padding: 20px;
+  border: 1px solid var(--c-border);
+}
+.admin-stat .label { font-size: 12px; color: var(--c-text-muted); margin-bottom: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.admin-stat .value { font-size: 1.8rem; font-weight: 800; color: var(--c-primary); font-family: var(--font-mono); }
+.admin-stat .change { font-size: 12px; color: var(--c-success); margin-top: 4px; }
+
+.admin-card {
+  background: white; border-radius: var(--radius); border: 1px solid var(--c-border); margin-bottom: 24px;
+}
+.admin-card-header {
+  padding: 18px 24px; border-bottom: 1px solid var(--c-border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.admin-card-header h3 { font-size: 15px; font-weight: 700; color: var(--c-primary); }
+.admin-card-body { padding: 24px; }
+
+.admin-table { width: 100%; border-collapse: collapse; }
+.admin-table th {
+  text-align: left; padding: 10px 16px; font-size: 12px;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+  color: var(--c-text-muted); border-bottom: 1px solid var(--c-border);
+  background: var(--c-light);
+}
+.admin-table td { padding: 14px 16px; font-size: 14px; border-bottom: 1px solid var(--c-gray-light); }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: rgba(232,72,10,0.02); }
+.status-badge {
+  display: inline-flex; padding: 3px 10px; border-radius: 100px;
+  font-size: 11px; font-weight: 700;
+}
+.status-new { background: rgba(59,130,246,0.1); color: #1d4ed8; }
+.status-processing { background: rgba(245,158,11,0.1); color: #92400e; }
+.status-done { background: rgba(5,150,105,0.1); color: var(--c-success); }
+
+.admin-pane { display: none; }
+.admin-pane.active { display: block; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--c-dark); color: rgba(255,255,255,0.7);
+  padding: 64px 0 0;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+  padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.footer-brand p { font-size: 14px; line-height: 1.7; margin: 16px 0 24px; max-width: 280px; }
+.footer-col h4 {
+  font-size: 13px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 1px; color: white; margin-bottom: 16px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col li a { font-size: 14px; transition: color .2s; }
+.footer-col li a:hover { color: var(--c-accent2); }
+.footer-contacts { display: flex; flex-direction: column; gap: 10px; }
+.footer-contact { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.footer-contact strong { color: white; }
+.footer-bottom {
+  padding: 20px 0; display: flex; align-items: center; justify-content: space-between;
+  font-size: 13px;
+}
+.footer-bottom a { color: rgba(255,255,255,0.5); }
+.footer-bottom a:hover { color: var(--c-accent2); }
+
+/* ─── FLOATING BUTTONS ─── */
+.float-btns {
+  position: fixed; right: 20px; bottom: 80px; z-index: 900;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.float-btn {
+  width: 50px; height: 50px; border-radius: 50%; border: none;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; cursor: pointer; transition: all .2s;
+  box-shadow: var(--shadow-md); text-decoration: none;
+}
+.float-btn:hover { transform: scale(1.1); }
+.float-wa { background: #25D366; }
+.float-tg { background: #229ED9; }
+.float-call { background: var(--c-accent); }
+.float-up {
+  background: var(--c-primary); color: white;
+  font-size: 16px; width: 44px; height: 44px;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .catalog-layout { grid-template-columns: 1fr; }
+  .catalog-sidebar { position: static; }
+  .product-layout { grid-template-columns: 1fr; }
+  .product-gallery { position: static; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .admin-wrap { grid-template-columns: 1fr; }
+  .admin-sidebar { display: none; }
+  .admin-stats { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  nav { display: none; }
+  .burger { display: flex; }
+  .header-actions .btn-outline { display: none; }
+  .hero h1 { font-size: 1.8rem; }
+  .cta-wrap { grid-template-columns: 1fr; }
+  .cta-left { padding: 32px 28px; }
+  .cta-right { padding: 32px 28px; }
+  .contacts-grid { grid-template-columns: 1fr; }
+  .about-hero .container { grid-template-columns: 1fr; }
+  .about-content .container { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .hero-stats { flex-wrap: wrap; gap: 20px; }
+  .phone-btn { display: none; }
+  .admin-stats { grid-template-columns: 1fr 1fr; }
+}
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in-up { animation: fadeInUp 0.5s ease forwards; }
+.fade-in { animation: fadeIn 0.3s ease forwards; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s, transform .6s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="main-header">
+  <div class="header-top">
+    <div class="container">
+      <span>Работаем по всей России • Лизинг и рассрочка • Сервисное обслуживание</span>
+      <div style="display:flex;gap:20px;align-items:center">
+        <a href="#">Дилерам</a>
+        <a href="#" onclick="showPage('contacts')">Контакты</a>
+        <a href="#" onclick="showPage('admin')">Войти в CMS</a>
+      </div>
+    </div>
+  </div>
+  <div class="header-main">
+    <div class="container">
+      <a href="#" onclick="showPage('home')" class="logo">
+        <div class="logo-icon">П</div>
+        Пак<span class="logo-accent">Про</span>
+      </a>
+      <nav id="main-nav">
+        <a href="#" onclick="showPage('home')" class="nav-link" data-page="home">Главная</a>
+        <a href="#" onclick="showPage('catalog')" class="nav-link" data-page="catalog">Каталог</a>
+        <a href="#" onclick="showPage('about')" class="nav-link" data-page="about">О компании</a>
+        <a href="#" onclick="showPage('contacts')" class="nav-link" data-page="contacts">Контакты</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:88005550099" class="phone-btn">
+          📞 8-800-555-00-99
+          <span>Бесплатно</span>
+        </a>
+        <button class="btn btn-primary btn-sm" onclick="openModal('callback')">Обратный звонок</button>
+        <button class="btn btn-outline btn-sm" onclick="showPage('admin')">CMS</button>
+        <button class="burger" onclick="toggleMenu()" aria-label="Меню">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <nav>
+    <a href="#" onclick="showPage('home');toggleMenu()">🏠 Главная</a>
+    <a href="#" onclick="showPage('catalog');toggleMenu()">📦 Каталог</a>
+    <a href="#" onclick="showPage('about');toggleMenu()">🏭 О компании</a>
+    <a href="#" onclick="showPage('contacts');toggleMenu()">📍 Контакты</a>
+  </nav>
+  <div style="margin-top:32px;display:flex;flex-direction:column;gap:12px;">
+    <a href="tel:88005550099" class="btn btn-primary">📞 8-800-555-00-99</a>
+    <button class="btn btn-outline" onclick="openModal('callback');toggleMenu()">Обратный звонок</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PAGE: HOME -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-badge">Профессиональное оборудование</div>
+          <h1>Упакуйте свой бизнес<br>на <em>новый уровень</em></h1>
+          <p>Поставки упаковочного оборудования и расходных материалов для производств любого масштаба. От мини-цехов до крупных заводов.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="showPage('catalog')">Смотреть каталог →</button>
+            <button class="btn btn-lg" style="background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.25)" onclick="openModal('callback')">Получить консультацию</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <div class="hero-stat-num">1200+</div>
+              <div class="hero-stat-label">Моделей в каталоге</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">3500+</div>
+              <div class="hero-stat-label">Довольных клиентов</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-num">15 лет</div>
+              <div class="hero-stat-label">На рынке</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-img-wrap">
+            <img src="https://hmru.ru/upload/iblock/a06/rupr6kqsevhvt96dy2g4o443jgzuiytx/DXDZ_350B.jpg" alt="Горизонтальная упаковочная машина" onerror="this.style.display='none'">
+            <div class="hero-img-placeholder">
+              <div style="font-size:64px">📦</div>
+              <div>Флоу-пак машина DXDZ</div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-card-icon">⚡</div>
+            <div class="hero-card-text">
+              <strong>До 300 уп/мин</strong>
+              <span>Высокая производительность</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="categories-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Каталог</div>
+        <h2 class="section-title">Категории оборудования</h2>
+        <p class="section-subtitle">Полный спектр упаковочных решений для любой отрасли и продукта</p>
+      </div>
+      <div class="cat-grid">
+        <div class="cat-card reveal" onclick="showCatalogCategory('flowpack')">
+          <div class="cat-count">48</div>
+          <div class="cat-icon">🌀</div>
+          <h3>Флоу-пак машины</h3>
+          <p>Горизонтальная упаковка в три шва для штучных товаров</p>
+        </div>
+        <div class="cat-card reveal" onclick="showCatalogCategory('vertical')">
+          <div class="cat-count">53</div>
+          <div class="cat-icon">⬆️</div>
+          <h3>Вертикальные ВФФУ</h3>
+          <p>Фасовка сыпучих и жидких продуктов в пакеты</p>
+        </div>
+        <div class="cat-card reveal" onclick="showCatalogCategory('vacuum')">
+          <div class="cat-count">67</div>
+          <div class="cat-icon">🔵</div>
+          <h3>Вакуумные упаковщики</h3>
+          <p>Продление срока хранения продуктов питания</p>
+        </div>
+        <div class="cat-card reveal" onclick="showCatalogCategory('tray')">
+          <div class="cat-count">100</div>
+          <div class="cat-icon">🗂</div>
+          <h3>Запайщики лотков</h3>
+          <p>Термоформовочное оборудование для лоточной упаковки</p>
+        </div>
+        <div class="cat-card reveal" onclick="showCatalogCategory('shrink')">
+          <div class="cat-count">34</div>
+          <div class="cat-icon">🔥</div>
+          <h3>Термоусадочное</h3>
+          <p>Термоусадочные тоннели и упаковщики</p>
+        </div>
+        <div class="cat-card reveal" onclick="showCatalogCategory('market')">
+          <div class="cat-count">28</div>
+          <div class="cat-icon">🛒</div>
+          <h3>Для маркетплейсов</h3>
+          <p>Специальные решения для Wildberries, Ozon, Яндекс.Маркет</p>
+        </div>
+        <div class="cat-card reveal" onclick="showCatalogCategory('consumables')">
+          <div class="cat-count">420</div>
+          <div class="cat-icon">🎞</div>
+          <h3>Расходные материалы</h3>
+          <p>Плёнки, стреппинг-лента, запасные части</p>
+        </div>
+        <div class="cat-card reveal" onclick="showCatalogCategory('inspection')">
+          <div class="cat-count">32</div>
+          <div class="cat-icon">🔍</div>
+          <h3>Инспекционное</h3>
+          <p>Металлодетекторы, чеквейеры, весовой контроль</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POPULAR PRODUCTS -->
+  <section class="products-section">
+    <div class="container">
+      <div class="products-header reveal">
+        <div>
+          <div class="section-tag">Популярное</div>
+          <h2 class="section-title">Популярные товары</h2>
+        </div>
+        <button class="btn btn-outline" onclick="showPage('catalog')">Весь каталог →</button>
+      </div>
+      <div class="products-grid" id="home-products">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-tag">Почему мы</div>
+        <h2 class="section-title">Преимущества ПакПро</h2>
+        <p class="section-subtitle">15 лет поставляем оборудование для производителей по всей России</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-num">01</div>
+          <div class="why-icon">🏭</div>
+          <h3>Прямые поставки</h3>
+          <p>Работаем напрямую с заводами-производителями, минуя посредников — это позволяет держать лучшие цены на рынке.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">02</div>
+          <div class="why-icon">🔧</div>
+          <h3>Сервис и запчасти</h3>
+          <p>Собственный сервисный центр с запасными частями на складе. Выезд инженера в день обращения.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">03</div>
+          <div class="why-icon">💳</div>
+          <h3>Лизинг и рассрочка</h3>
+          <p>Собственные программы финансирования: лизинг от 0%, рассрочка до 24 месяцев без переплаты.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">04</div>
+          <div class="why-icon">📦</div>
+          <h3>Наличие на складе</h3>
+          <p>Более 300 позиций всегда в наличии на складе в Москве. Отгрузка в день оплаты.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">05</div>
+          <div class="why-icon">🎓</div>
+          <h3>Обучение персонала</h3>
+          <p>Бесплатное обучение операторов при покупке оборудования. Видеоинструкции и техническая документация.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-num">06</div>
+          <div class="why-icon">🌍</div>
+          <h3>Доставка по России</h3>
+          <p>Доставляем в любую точку страны. 5 филиалов: Москва, СПб, Екатеринбург, Новосибирск, Казань.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FORM -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-wrap">
+        <div class="cta-left">
+          <div>
+            <h2>Подберём оборудование для вашего производства</h2>
+            <p>Расскажите о задаче — наш инженер предложит оптимальное решение с учётом вашего бюджета и объёмов.</p>
+          </div>
+          <div class="cta-features">
+            <div class="cta-feature">Бесплатная консультация инженера</div>
+            <div class="cta-feature">Подбор под ваш продукт и объём</div>
+            <div class="cta-feature">Коммерческое предложение за 2 часа</div>
+            <div class="cta-feature">Гарантия лучшей цены</div>
+          </div>
+        </div>
+        <div class="cta-right">
+          <h3>Получить КП бесплатно</h3>
+          <p>Заполните форму — ответим в течение 30 минут</p>
+          <div id="cta-form-container">
+            <form onsubmit="submitForm(event, 'cta-form')">
+              <div class="form-group">
+                <label>Ваше имя *</label>
+                <input type="text" placeholder="Иван Петров" required>
+              </div>
+              <div class="form-group">
+                <label>Телефон *</label>
+                <input type="tel" placeholder="+7 (___) ___-__-__" required>
+              </div>
+              <div class="form-group">
+                <label>Что упаковываете?</label>
+                <input type="text" placeholder="Например: конфеты, мясо, порошок...">
+              </div>
+              <div class="form-group">
+                <label>Желаемый объём (уп/мин)</label>
+                <select>
+                  <option>До 30 упаковок/мин</option>
+                  <option>30–100 упаковок/мин</option>
+                  <option>100–200 упаковок/мин</option>
+                  <option>Более 200 упаковок/мин</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:14px">
+                Получить КП →
+              </button>
+              <p class="form-privacy">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой конфиденциальности</a></p>
+            </form>
+          </div>
+          <div class="form-success" id="cta-form-success">
+            <div class="form-success-icon">✅</div>
+            <h4>Заявка принята!</h4>
+            <p>Наш менеджер свяжется с вами в течение 30 минут.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS LOGOS -->
+  <section style="padding:48px 0;border-bottom:1px solid var(--c-gray-light)">
+    <div class="container">
+      <p style="text-align:center;font-size:13px;color:var(--c-text-muted);letter-spacing:1px;text-transform:uppercase;font-weight:700;margin-bottom:32px">Нам доверяют</p>
+      <div style="display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:center;opacity:0.4">
+        <div style="font-size:18px;font-weight:800;color:var(--c-primary)">МИРАТОРГ</div>
+        <div style="font-size:18px;font-weight:800;color:var(--c-primary)">ЧЕРКИЗОВО</div>
+        <div style="font-size:18px;font-weight:800;color:var(--c-primary)">ВКУСВИЛЛ</div>
+        <div style="font-size:18px;font-weight:800;color:var(--c-primary)">ЛЕНТА</div>
+        <div style="font-size:18px;font-weight:800;color:var(--c-primary)">МАГНИТ</div>
+        <div style="font-size:18px;font-weight:800;color:var(--c-primary)">АШАН</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PAGE: CATALOG -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-catalog">
+  <div class="catalog-hero">
+    <div class="container">
+      <h1>Каталог оборудования</h1>
+      <p>1200+ моделей упаковочного оборудования и расходных материалов</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="catalog-layout">
+      <!-- SIDEBAR FILTERS -->
+      <div class="catalog-sidebar">
+        <div class="filter-block">
+          <h4>Категории</h4>
+          <div class="filter-option"><input type="checkbox" id="cat1" onchange="filterProducts()"><label for="cat1">Флоу-пак машины</label><span class="count">48</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat2" onchange="filterProducts()"><label for="cat2">Вертикальные ВФФУ</label><span class="count">53</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat3" onchange="filterProducts()"><label for="cat3">Вакуумные упаковщики</label><span class="count">67</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat4" onchange="filterProducts()"><label for="cat4">Запайщики лотков</label><span class="count">100</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat5" onchange="filterProducts()"><label for="cat5">Термоусадочное</label><span class="count">34</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat6" onchange="filterProducts()"><label for="cat6">Для маркетплейсов</label><span class="count">28</span></div>
+          <div class="filter-option"><input type="checkbox" id="cat7" onchange="filterProducts()"><label for="cat7">Расходные материалы</label><span class="count">420</span></div>
+        </div>
+        <div class="filter-block">
+          <h4>Производительность</h4>
+          <div class="filter-option"><input type="checkbox" id="p1" onchange="filterProducts()"><label for="p1">До 30 уп/мин</label></div>
+          <div class="filter-option"><input type="checkbox" id="p2" onchange="filterProducts()"><label for="p2">30–100 уп/мин</label></div>
+          <div class="filter-option"><input type="checkbox" id="p3" onchange="filterProducts()"><label for="p3">100–200 уп/мин</label></div>
+          <div class="filter-option"><input type="checkbox" id="p4" onchange="filterProducts()"><label for="p4">Более 200 уп/мин</label></div>
+        </div>
+        <div class="filter-block">
+          <h4>Назначение</h4>
+          <div class="filter-option"><input type="checkbox" id="n1" onchange="filterProducts()"><label for="n1">Продукты питания</label></div>
+          <div class="filter-option"><input type="checkbox" id="n2" onchange="filterProducts()"><label for="n2">Непродовольственные</label></div>
+          <div class="filter-option"><input type="checkbox" id="n3" onchange="filterProducts()"><label for="n3">Фармацевтика</label></div>
+          <div class="filter-option"><input type="checkbox" id="n4" onchange="filterProducts()"><label for="n4">Маркетплейсы</label></div>
+        </div>
+        <div class="filter-block">
+          <h4>Цена, ₽</h4>
+          <div class="price-range">
+            <input type="number" placeholder="От" id="price-from">
+            <span>—</span>
+            <input type="number" placeholder="До" id="price-to">
+          </div>
+          <button class="btn btn-primary btn-sm" style="width:100%;margin-top:12px;justify-content:center" onclick="filterProducts()">Применить</button>
+        </div>
+        <button class="btn btn-outline btn-sm" style="width:100%;justify-content:center" onclick="resetFilters()">Сбросить фильтры</button>
+      </div>
+
+      <!-- CATALOG MAIN -->
+      <div>
+        <!-- Search -->
+        <div class="search-wrap">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="search-input" placeholder="Поиск: модель, назначение, категория..." autocomplete="off" oninput="handleSearch(this.value)" onkeydown="handleSearchKey(event)">
+            <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+          </div>
+          <div class="search-dropdown" id="search-dropdown"></div>
+        </div>
+
+        <div class="catalog-toolbar">
+          <div class="catalog-count">Найдено: <strong id="catalog-count">0</strong> товаров</div>
+          <select class="sort-select" onchange="sortProducts(this.value)">
+            <option value="popular">По популярности</option>
+            <option value="price-asc">Цена: по возрастанию</option>
+            <option value="price-desc">Цена: по убыванию</option>
+            <option value="new">Новинки</option>
+          </select>
+        </div>
+
+        <div class="products-grid" id="catalog-products">
+          <!-- Populated by JS -->
+        </div>
+
+        <div style="text-align:center;margin-top:40px">
+          <button class="btn btn-outline" id="load-more-btn" onclick="loadMore()">Загрузить ещё</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PAGE: PRODUCT -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-product">
+  <div class="container">
+    <div class="product-page">
+      <div class="breadcrumb">
+        <a href="#" onclick="showPage('home')">Главная</a>
+        <span>›</span>
+        <a href="#" onclick="showPage('catalog')">Каталог</a>
+        <span>›</span>
+        <span id="product-breadcrumb">Товар</span>
+      </div>
+      <div class="product-layout">
+        <div class="product-gallery">
+          <div class="product-main-img">
+            <img id="product-main-img" src="" alt="Фото товара">
+          </div>
+          <div class="product-thumbs" id="product-thumbs"></div>
+          <!-- Video -->
+          <div style="margin-top:16px;background:var(--c-light);border-radius:12px;padding:20px;text-align:center">
+            <div style="font-size:32px;margin-bottom:8px">▶️</div>
+            <p style="font-size:13px;color:var(--c-text-muted)">Видео работы оборудования</p>
+            <button class="btn btn-outline btn-sm" style="margin-top:8px">Смотреть видео</button>
+          </div>
+          <!-- PDF -->
+          <div style="margin-top:12px;display:flex;gap:10px">
+            <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center">📄 Скачать PDF</button>
+            <button class="btn btn-outline btn-sm" style="flex:1;justify-content:center">📋 Технический паспорт</button>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-info-cat" id="product-category"></div>
+          <h1 id="product-title">Название товара</h1>
+          <div class="product-rating">
+            <span class="stars">★★★★★</span>
+            <span style="font-size:14px;color:var(--c-text-muted)">4.9 (127 отзывов)</span>
+          </div>
+          <p class="product-short-desc" id="product-desc"></p>
+          <div class="product-price-block">
+            <div class="price-label">Стоимость</div>
+            <div class="price-main" id="product-price">По запросу</div>
+            <div class="price-note">Цена может изменяться. Актуальная цена — в КП</div>
+          </div>
+          <div class="product-features">
+            <h4>Ключевые характеристики</h4>
+            <div class="features-list" id="product-features"></div>
+          </div>
+          <div class="product-actions">
+            <button class="btn btn-primary btn-lg" onclick="openModal('kp')">📄 Получить КП</button>
+            <button class="btn btn-outline btn-lg" onclick="openModal('price')">💰 Узнать цену</button>
+            <div class="btn-actions-row">
+              <a href="https://wa.me/79001234567" class="btn btn-whatsapp" target="_blank">
+                💬 WhatsApp
+              </a>
+              <a href="https://t.me/packpro_bot" class="btn btn-telegram" target="_blank">
+                ✈️ Telegram
+              </a>
+            </div>
+          </div>
+          <div class="product-tabs">
+            <div class="tabs-nav">
+              <button class="tab-btn active" onclick="switchTab('specs')">Характеристики</button>
+              <button class="tab-btn" onclick="switchTab('desc')">Описание</button>
+              <button class="tab-btn" onclick="switchTab('reviews')">Отзывы (127)</button>
+              <button class="tab-btn" onclick="switchTab('delivery')">Доставка</button>
+            </div>
+            <div class="tab-pane active" id="tab-specs">
+              <table class="specs-table" id="specs-table"></table>
+            </div>
+            <div class="tab-pane" id="tab-desc">
+              <div id="product-full-desc" style="font-size:15px;line-height:1.8;color:var(--c-text-muted)"></div>
+            </div>
+            <div class="tab-pane" id="tab-reviews">
+              <div style="display:flex;flex-direction:column;gap:20px">
+                <div style="background:var(--c-light);border-radius:12px;padding:20px">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                    <strong>Андрей К., ООО «МясоПром»</strong>
+                    <span style="color:#F59E0B">★★★★★</span>
+                  </div>
+                  <p style="font-size:14px;color:var(--c-text-muted)">Отличная машина, работает без нареканий уже 2 года. Производительность полностью соответствует заявленной. Инженер провёл запуск и обучение персонала в тот же день.</p>
+                </div>
+                <div style="background:var(--c-light);border-radius:12px;padding:20px">
+                  <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                    <strong>Ольга Н., ИП</strong>
+                    <span style="color:#F59E0B">★★★★☆</span>
+                  </div>
+                  <p style="font-size:14px;color:var(--c-text-muted)">Купила для упаковки сладостей. Машина работает ровно, но пришлось немного повозиться с настройкой под нашу плёнку. Техподдержка помогла быстро решить вопрос.</p>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane" id="tab-delivery">
+              <div style="display:flex;flex-direction:column;gap:16px;font-size:14px">
+                <div style="padding:16px;background:var(--c-light);border-radius:10px">
+                  <strong>🚚 Доставка по Москве</strong>
+                  <p style="color:var(--c-text-muted);margin-top:4px">1–2 рабочих дня. Бесплатно при заказе от 500 000 ₽</p>
+                </div>
+                <div style="padding:16px;background:var(--c-light);border-radius:10px">
+                  <strong>📦 Доставка по России</strong>
+                  <p style="color:var(--c-text-muted);margin-top:4px">3–14 дней транспортной компанией. Стоимость рассчитывается индивидуально</p>
+                </div>
+                <div style="padding:16px;background:var(--c-light);border-radius:10px">
+                  <strong>🔧 Шефмонтаж и пусконаладка</strong>
+                  <p style="color:var(--c-text-muted);margin-top:4px">Выезд инженера для установки и обучения персонала. В зависимости от региона</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PAGE: ABOUT -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <section class="about-hero">
+    <div class="container">
+      <div>
+        <div class="section-tag" style="color:var(--c-accent2)">О компании</div>
+        <h1>ПакПро — ваш надёжный партнёр в упаковке</h1>
+        <p>С 2009 года поставляем профессиональное упаковочное оборудование производителям по всей России и СНГ. Работаем напрямую с заводами Hualian, Minipack, Minipack-Torre и другими ведущими брендами.</p>
+        <div style="display:flex;gap:14px;margin-top:32px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="openModal('callback')">Связаться с нами</button>
+          <button class="btn btn-lg" style="background:rgba(255,255,255,0.1);color:white;border:1.5px solid rgba(255,255,255,0.25);padding:10px 22px;font-size:14px">📄 Скачать презентацию</button>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="about-stat-card"><div class="num">15+</div><div class="lbl">Лет на рынке</div></div>
+        <div class="about-stat-card"><div class="num">3500+</div><div class="lbl">Клиентов</div></div>
+        <div class="about-stat-card"><div class="num">1200+</div><div class="lbl">Моделей</div></div>
+        <div class="about-stat-card"><div class="num">5</div><div class="lbl">Филиалов</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="about-content">
+    <div class="container">
+      <div class="about-text">
+        <h2>История и ценности</h2>
+        <p>Компания ПакПро основана в 2009 году группой инженеров, которые поставили перед собой задачу сделать профессиональное упаковочное оборудование доступным для российских производителей любого масштаба.</p>
+        <p>Сегодня мы — официальный дистрибьютор ведущих мировых производителей упаковочной техники. Наш склад в Москве хранит более 300 единиц оборудования для мгновенной отгрузки.</p>
+        <p>Мы не просто продаём машины — мы выстраиваем долгосрочное партнёрство: подбор оборудования, запуск, обучение, гарантийное и постгарантийное обслуживание, поставка расходных материалов и запчастей.</p>
+        <div style="display:flex;gap:20px;margin-top:28px;flex-wrap:wrap">
+          <div style="text-align:center;padding:20px;background:var(--c-light);border-radius:12px;flex:1;min-width:120px">
+            <div style="font-size:2rem;font-weight:800;color:var(--c-accent)">ISO</div>
+            <div style="font-size:12px;color:var(--c-text-muted);margin-top:4px">9001:2015</div>
+          </div>
+          <div style="text-align:center;padding:20px;background:var(--c-light);border-radius:12px;flex:1;min-width:120px">
+            <div style="font-size:2rem;font-weight:800;color:var(--c-accent)">CE</div>
+            <div style="font-size:12px;color:var(--c-text-muted);margin-top:4px">Сертификат</div>
+          </div>
+          <div style="text-align:center;padding:20px;background:var(--c-light);border-radius:12px;flex:1;min-width:120px">
+            <div style="font-size:2rem;font-weight:800;color:var(--c-accent)">ТР</div>
+            <div style="font-size:12px;color:var(--c-text-muted);margin-top:4px">ТР ТС</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <img src="https://hmru.ru/upload/iblock/788/y95t2m4ovmkgc6g7ba8qpff52hbvo9qu/9cc7f1cd_14b9_11ed_bb7f_9e0d78e6fd4d_ad5cd0ec_91e0_11ef_b138_000c29e59c0e.jpg" 
+             alt="Оборудование ПакПро" 
+             style="border-radius:20px;width:100%;height:360px;object-fit:cover"
+             onerror="this.style.background='var(--c-light)';this.style.minHeight='360px'">
+      </div>
+    </div>
+  </section>
+  <section class="team-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-tag">Команда</div>
+        <h2 class="section-title">Наши специалисты</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍💼</div>
+          <div class="team-info"><strong>Алексей Морозов</strong><span>Генеральный директор</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍💻</div>
+          <div class="team-info"><strong>Елена Смирнова</strong><span>Руководитель продаж</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👨‍🔧</div>
+          <div class="team-info"><strong>Дмитрий Козлов</strong><span>Главный инженер</span></div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🔬</div>
+          <div class="team-info"><strong>Марина Иванова</strong><span>Технический консультант</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PAGE: CONTACTS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-contacts">
+  <div style="background:var(--c-primary);padding:56px 0 40px">
+    <div class="container">
+      <div class="section-tag" style="color:var(--c-accent2)">Контакты</div>
+      <h1 style="font-size:2.2rem;font-weight:800;color:white;margin-bottom:8px">Свяжитесь с нами</h1>
+      <p style="color:rgba(255,255,255,0.6)">Мы работаем по всей России. Ответим на любые вопросы</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="contacts-section">
+      <div class="contacts-grid">
+        <div class="contact-info">
+          <h2>Наши контакты</h2>
+          <div class="contact-items">
+            <div class="contact-item">
+              <div class="contact-item-icon">📞</div>
+              <div class="contact-item-text">
+                <strong>Телефон (бесплатно)</strong>
+                <span><a href="tel:88005550099">8-800-555-00-99</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📧</div>
+              <div class="contact-item-text">
+                <strong>Email</strong>
+                <span><a href="mailto:info@packpro.ru">info@packpro.ru</a></span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">📍</div>
+              <div class="contact-item-text">
+                <strong>Офис и склад (Москва)</strong>
+                <span>ш. Энтузиастов, д.56, стр.25, офис 318</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-item-icon">🕐</div>
+              <div class="contact-item-text">
+                <strong>Режим работы</strong>
+                <span>Пн–Пт: 9:00–18:00 (МСК)</span>
+              </div>
+            </div>
+          </div>
+          <div class="map-placeholder">📍 Карта — Москва, ш. Энтузиастов, 56</div>
+          <div class="social-links">
+            <a href="https://wa.me/79001234567" class="social-btn" target="_blank">💬</a>
+            <a href="https://t.me/packpro" class="social-btn" target="_blank">✈️</a>
+            <a href="#" class="social-btn">🎥</a>
+            <a href="#" class="social-btn">📘</a>
+          </div>
+          <div style="margin-top:32px">
+            <h4 style="font-weight:700;color:var(--c-primary);margin-bottom:16px">Филиалы</h4>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:14px;display:flex;gap:8px"><span style="color:var(--c-accent)">●</span><span><strong>Санкт-Петербург:</strong> +7 (812) 555-00-11</span></div>
+              <div style="font-size:14px;display:flex;gap:8px"><span style="color:var(--c-accent)">●</span><span><strong>Екатеринбург:</strong> +7 (343) 555-00-22</span></div>
+              <div style="font-size:14px;display:flex;gap:8px"><span style="color:var(--c-accent)">●</span><span><strong>Новосибирск:</strong> +7 (383) 555-00-33</span></div>
+              <div style="font-size:14px;display:flex;gap:8px"><span style="color:var(--c-accent)">●</span><span><strong>Казань:</strong> +7 (843) 555-00-44</span></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div style="background:white;border:1px solid var(--c-border);border-radius:20px;padding:40px">
+            <h3 style="font-size:1.3rem;font-weight:800;color:var(--c-primary);margin-bottom:8px">Написать нам</h3>
+            <p style="color:var(--c-text-muted);font-size:14px;margin-bottom:24px">Ответим в течение 30 минут в рабочее время</p>
+            <form onsubmit="submitForm(event,'contact-form')">
+              <div class="form-group"><label>Имя *</label><input type="text" placeholder="Ваше имя" required></div>
+              <div class="form-group"><label>Телефон *</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+              <div class="form-group"><label>Email</label><input type="email" placeholder="email@company.ru"></div>
+              <div class="form-group"><label>Сообщение</label><textarea placeholder="Опишите ваш вопрос или задачу..."></textarea></div>
+              <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center">Отправить сообщение</button>
+              <p class="form-privacy">Нажимая кнопку, вы соглашаетесь с <a href="#">политикой конфиденциальности</a></p>
+            </form>
+            <div class="form-success" id="contact-form-success">
+              <div class="form-success-icon">✅</div>
+              <h4>Сообщение отправлено!</h4>
+              <p>Мы свяжемся с вами в ближайшее время.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- PAGE: ADMIN CMS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<div class="page" id="page-admin">
+  <div class="admin-wrap">
+    <div class="admin-sidebar">
+      <div class="admin-logo">⚙️ ПакПро CMS</div>
+      <div class="admin-nav">
+        <div class="admin-nav-section">Основное</div>
+        <a href="#" class="active" onclick="showAdminPane('dashboard')"><span class="icon">📊</span> Дашборд</a>
+        <a href="#" onclick="showAdminPane('orders')"><span class="icon">📋</span> Заявки</a>
+        <div class="admin-nav-section">Каталог</div>
+        <a href="#" onclick="showAdminPane('products')"><span class="icon">📦</span> Товары</a>
+        <a href="#" onclick="showAdminPane('add-product')"><span class="icon">➕</span> Добавить товар</a>
+        <a href="#" onclick="showAdminPane('categories')"><span class="icon">🗂</span> Категории</a>
+        <div class="admin-nav-section">Контент</div>
+        <a href="#" onclick="showAdminPane('pages')"><span class="icon">📄</span> Страницы</a>
+        <a href="#" onclick="showAdminPane('seo')"><span class="icon">🔍</span> SEO</a>
+        <div class="admin-nav-section">Настройки</div>
+        <a href="#" onclick="showAdminPane('settings')"><span class="icon">⚙️</span> Настройки</a>
+        <a href="#" onclick="showPage('home')"><span class="icon">🌐</span> На сайт</a>
+      </div>
+    </div>
+    <div class="admin-main">
+      <!-- DASHBOARD -->
+      <div class="admin-pane active" id="admin-dashboard">
+        <div class="admin-header">
+          <h1>Дашборд</h1>
+          <div style="font-size:13px;color:var(--c-text-muted)" id="admin-date"></div>
+        </div>
+        <div class="admin-stats">
+          <div class="admin-stat">
+            <div class="label">Новых заявок</div>
+            <div class="value">12</div>
+            <div class="change">↑ +3 сегодня</div>
+          </div>
+          <div class="admin-stat">
+            <div class="label">Товаров</div>
+            <div class="value">847</div>
+            <div class="change">↑ +5 за неделю</div>
+          </div>
+          <div class="admin-stat">
+            <div class="label">Посетителей</div>
+            <div class="value">1 243</div>
+            <div class="change">↑ +18% за месяц</div>
+          </div>
+          <div class="admin-stat">
+            <div class="label">Конверсия</div>
+            <div class="value">3.8%</div>
+            <div class="change">↑ +0.4%</div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <h3>Последние заявки</h3>
+            <button class="btn btn-primary btn-sm" onclick="showAdminPane('orders')">Все заявки →</button>
+          </div>
+          <div class="admin-card-body" style="padding:0">
+            <table class="admin-table">
+              <thead><tr><th>Имя</th><th>Телефон</th><th>Товар/Запрос</th><th>Дата</th><th>Статус</th></tr></thead>
+              <tbody>
+                <tr><td>Андрей Петров</td><td>+7 (916) 123-45-67</td><td>Флоу-пак DXDZ-600D</td><td>Сегодня, 10:32</td><td><span class="status-badge status-new">Новая</span></td></tr>
+                <tr><td>ООО МясоПром</td><td>+7 (495) 222-33-44</td><td>Вакуумный упаковщик DZ-800</td><td>Сегодня, 09:15</td><td><span class="status-badge status-processing">В работе</span></td></tr>
+                <tr><td>ИП Смирнова</td><td>+7 (926) 987-65-43</td><td>Запайщик лотков + пленка</td><td>Вчера, 17:45</td><td><span class="status-badge status-done">Завершена</span></td></tr>
+                <tr><td>Завод «Рязанский»</td><td>+7 (491) 333-22-11</td><td>Консультация по автолинии</td><td>Вчера, 14:20</td><td><span class="status-badge status-processing">В работе</span></td></tr>
+                <tr><td>Наталья Козлова</td><td>+7 (903) 444-55-66</td><td>Расходные материалы</td><td>18.05.2026</td><td><span class="status-badge status-done">Завершена</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRODUCTS LIST -->
+      <div class="admin-pane" id="admin-products">
+        <div class="admin-header">
+          <h1>Управление товарами</h1>
+          <button class="btn btn-primary" onclick="showAdminPane('add-product')">+ Добавить товар</button>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header">
+            <div style="display:flex;gap:12px;flex:1;flex-wrap:wrap">
+              <input type="text" placeholder="🔍 Поиск товара..." style="padding:8px 14px;border:1.5px solid var(--c-gray-light);border-radius:8px;font-size:14px;flex:1;min-width:200px">
+              <select style="padding:8px 14px;border:1.5px solid var(--c-gray-light);border-radius:8px;font-size:14px">
+                <option>Все категории</option>
+                <option>Флоу-пак</option>
+                <option>Вакуумные</option>
+                <option>Запайщики</option>
+              </select>
+            </div>
+          </div>
+          <div style="padding:0">
+            <table class="admin-table">
+              <thead><tr><th>Фото</th><th>Наименование</th><th>Категория</th><th>Цена</th><th>В наличии</th><th>Действия</th></tr></thead>
+              <tbody id="admin-products-table"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADD PRODUCT FORM -->
+      <div class="admin-pane" id="admin-add-product">
+        <div class="admin-header">
+          <h1>Добавить товар</h1>
+          <button class="btn btn-outline" onclick="showAdminPane('products')">← Назад</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 340px;gap:24px">
+          <div>
+            <div class="admin-card" style="margin-bottom:24px">
+              <div class="admin-card-header"><h3>Основная информация</h3></div>
+              <div class="admin-card-body">
+                <div class="form-group"><label>Название товара *</label><input type="text" placeholder="Напр. Горизонтальная упаковочная машина DXDZ-600D"></div>
+                <div class="form-group"><label>Артикул / Модель</label><input type="text" placeholder="DXDZ-600D"></div>
+                <div class="form-group"><label>Краткое описание</label><textarea placeholder="Краткое описание для карточки и превью" style="min-height:80px"></textarea></div>
+                <div class="form-group"><label>Полное описание</label><textarea placeholder="Подробное описание для страницы товара..." style="min-height:160px"></textarea></div>
+              </div>
+            </div>
+            <div class="admin-card" style="margin-bottom:24px">
+              <div class="admin-card-header"><h3>Характеристики</h3></div>
+              <div class="admin-card-body">
+                <div id="specs-editor">
+                  <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:10px" class="spec-row">
+                    <input type="text" placeholder="Параметр" style="padding:9px 12px;border:1.5px solid var(--c-gray-light);border-radius:6px;font-size:14px">
+                    <input type="text" placeholder="Значение" style="padding:9px 12px;border:1.5px solid var(--c-gray-light);border-radius:6px;font-size:14px">
+                    <button onclick="this.closest('.spec-row').remove()" style="padding:9px 14px;background:rgba(220,38,38,0.1);color:#dc2626;border:none;border-radius:6px;cursor:pointer;font-size:14px">✕</button>
+                  </div>
+                </div>
+                <button class="btn btn-outline btn-sm" onclick="addSpecRow()">+ Добавить параметр</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="admin-card" style="margin-bottom:24px">
+              <div class="admin-card-header"><h3>Фото и медиа</h3></div>
+              <div class="admin-card-body">
+                <div id="upload-zone" style="border:2px dashed var(--c-gray-light);border-radius:12px;padding:32px;text-align:center;cursor:pointer;transition:.2s" onclick="document.getElementById('file-upload').click()" ondragover="this.style.borderColor='var(--c-accent)'" ondragleave="this.style.borderColor='var(--c-gray-light)'">
+                  <div style="font-size:32px;margin-bottom:8px">📸</div>
+                  <p style="font-size:14px;color:var(--c-text-muted)">Перетащите фото или нажмите</p>
+                  <p style="font-size:12px;color:var(--c-text-muted)">JPG, PNG, WEBP до 10 МБ</p>
+                  <input type="file" id="file-upload" multiple accept="image/*" style="display:none" onchange="previewImages(this)">
+                </div>
+                <div id="image-previews" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
+                <hr style="margin:16px 0;border:none;border-top:1px solid var(--c-gray-light)">
+                <div class="form-group" style="margin-bottom:0"><label>PDF-документация</label>
+                  <input type="file" accept=".pdf" style="padding:9px 12px;border:1.5px solid var(--c-gray-light);border-radius:6px;font-size:14px;width:100%">
+                </div>
+              </div>
+            </div>
+            <div class="admin-card" style="margin-bottom:24px">
+              <div class="admin-card-header"><h3>Цена и наличие</h3></div>
+              <div class="admin-card-body">
+                <div class="form-group"><label>Цена (₽)</label><input type="number" placeholder="По запросу"></div>
+                <div class="form-group"><label>Наличие</label>
+                  <select>
+                    <option>В наличии</option>
+                    <option>Под заказ (2–4 нед.)</option>
+                    <option>Нет в наличии</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>Категория</label>
+                  <select>
+                    <option>Флоу-пак машины</option>
+                    <option>Вертикальные ВФФУ</option>
+                    <option>Вакуумные упаковщики</option>
+                    <option>Запайщики лотков</option>
+                  </select>
+                </div>
+                <div style="display:flex;gap:10px;align-items:center">
+                  <input type="checkbox" id="is-popular" style="width:16px;height:16px;accent-color:var(--c-accent)">
+                  <label for="is-popular" style="font-size:14px;cursor:pointer">Популярный товар</label>
+                </div>
+              </div>
+            </div>
+            <div class="admin-card" style="margin-bottom:24px">
+              <div class="admin-card-header"><h3>SEO</h3></div>
+              <div class="admin-card-body">
+                <div class="form-group"><label>SEO-заголовок (title)</label><input type="text" placeholder="Заголовок страницы..."><div style="font-size:11px;color:var(--c-text-muted);margin-top:4px">0/60 символов</div></div>
+                <div class="form-group"><label>Meta-description</label><textarea placeholder="Описание для поисковиков..." style="min-height:80px"></textarea><div style="font-size:11px;color:var(--c-text-muted);margin-top:4px">0/160 символов</div></div>
+                <div class="form-group" style="margin-bottom:0"><label>Keywords</label><input type="text" placeholder="ключевое слово, ещё слово..."></div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-lg" style="width:100%;justify-content:center" onclick="saveProduct()">💾 Сохранить товар</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ORDERS -->
+      <div class="admin-pane" id="admin-orders">
+        <div class="admin-header">
+          <h1>Заявки</h1>
+          <div style="display:flex;gap:10px">
+            <button class="btn btn-outline btn-sm">📥 Экспорт CSV</button>
+            <button class="btn btn-primary btn-sm">📧 Отправить рассылку</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-body" style="padding:0">
+            <table class="admin-table">
+              <thead><tr><th>#</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Запрос</th><th>Дата</th><th>Статус</th><th>Действия</th></tr></thead>
+              <tbody>
+                <tr><td>1024</td><td>Андрей Петров</td><td>+7 (916) 123-45-67</td><td>a@mail.ru</td><td>Флоу-пак DXDZ-600D</td><td>18.05, 10:32</td><td><span class="status-badge status-new">Новая</span></td><td><button class="btn btn-sm btn-outline">Открыть</button></td></tr>
+                <tr><td>1023</td><td>ООО МясоПром</td><td>+7 (495) 222-33-44</td><td>info@meat.ru</td><td>Вакуумный упаковщик</td><td>18.05, 09:15</td><td><span class="status-badge status-processing">В работе</span></td><td><button class="btn btn-sm btn-outline">Открыть</button></td></tr>
+                <tr><td>1022</td><td>ИП Смирнова</td><td>+7 (926) 987-65-43</td><td>—</td><td>Запайщик + плёнка</td><td>17.05, 17:45</td><td><span class="status-badge status-done">Завершена</span></td><td><button class="btn btn-sm btn-outline">Открыть</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEO PAGE -->
+      <div class="admin-pane" id="admin-seo">
+        <div class="admin-header"><h1>SEO-настройки</h1></div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h3>Глобальные SEO-настройки</h3></div>
+          <div class="admin-card-body">
+            <div class="form-group"><label>Название сайта</label><input type="text" value="ПакПро — Упаковочное оборудование"></div>
+            <div class="form-group"><label>Глобальный мета-тег description</label><textarea>Профессиональное упаковочное оборудование: флоу-пак, вакуумные упаковщики, запайщики лотков. Поставки по всей России. Консультация бесплатно.</textarea></div>
+            <div class="form-group"><label>Robots.txt</label><textarea style="font-family:monospace;font-size:13px">User-agent: *&#10;Allow: /&#10;Sitemap: https://packpro.ru/sitemap.xml</textarea></div>
+            <div class="form-group"><label>Яндекс.Метрика — ID счётчика</label><input type="text" placeholder="12345678"></div>
+            <div class="form-group"><label>Google Analytics — GA4 ID</label><input type="text" placeholder="G-XXXXXXXXXX"></div>
+            <button class="btn btn-primary">Сохранить настройки</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="admin-pane" id="admin-settings">
+        <div class="admin-header"><h1>Настройки сайта</h1></div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h3>Контактная информация</h3></div>
+          <div class="admin-card-body">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group"><label>Телефон (основной)</label><input type="text" value="8-800-555-00-99"></div>
+              <div class="form-group"><label>Email</label><input type="text" value="info@packpro.ru"></div>
+              <div class="form-group"><label>WhatsApp</label><input type="text" value="+7 (900) 123-45-67"></div>
+              <div class="form-group"><label>Telegram</label><input type="text" value="@packpro_bot"></div>
+              <div class="form-group" style="grid-column:1/-1"><label>Адрес</label><input type="text" value="Москва, ш. Энтузиастов, д.56, стр.25, офис 318"></div>
+            </div>
+            <button class="btn btn-primary">Сохранить</button>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-header"><h3>Интеграции</h3></div>
+          <div class="admin-card-body">
+            <div style="display:flex;flex-direction:column;gap:16px">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--c-light);border-radius:10px">
+                <div><strong>💬 WhatsApp Business API</strong><p style="font-size:13px;color:var(--c-text-muted)">Автоответы и уведомления о заявках</p></div>
+                <div style="display:flex;align-items:center;gap:8px"><span style="font-size:12px;color:var(--c-success);font-weight:700">✓ Подключён</span></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--c-light);border-radius:10px">
+                <div><strong>✈️ Telegram Bot</strong><p style="font-size:13px;color:var(--c-text-muted)">Уведомления о новых заявках в Telegram</p></div>
+                <div><span style="font-size:12px;color:var(--c-success);font-weight:700">✓ Подключён</span></div>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--c-light);border-radius:10px">
+                <div><strong>📊 Яндекс.Метрика</strong><p style="font-size:13px;color:var(--c-text-muted)">Аналитика посещаемости</p></div>
+                <button class="btn btn-outline btn-sm">Настроить</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAGES PANE -->
+      <div class="admin-pane" id="admin-pages">
+        <div class="admin-header"><h1>Редактирование страниц</h1></div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="background:white;border:1px solid var(--c-border);border-radius:var(--radius);padding:20px;display:flex;align-items:center;justify-content:space-between">
+            <div><strong>Главная страница</strong><p style="font-size:13px;color:var(--c-text-muted)">/</p></div>
+            <button class="btn btn-outline btn-sm">Редактировать</button>
+          </div>
+          <div style="background:white;border:1px solid var(--c-border);border-radius:var(--radius);padding:20px;display:flex;align-items:center;justify-content:space-between">
+            <div><strong>О компании</strong><p style="font-size:13px;color:var(--c-text-muted)">/about</p></div>
+            <button class="btn btn-outline btn-sm">Редактировать</button>
+          </div>
+          <div style="background:white;border:1px solid var(--c-border);border-radius:var(--radius);padding:20px;display:flex;align-items:center;justify-content:space-between">
+            <div><strong>Контакты</strong><p style="font-size:13px;color:var(--c-text-muted)">/contacts</p></div>
+            <button class="btn btn-outline btn-sm">Редактировать</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORIES PANE -->
+      <div class="admin-pane" id="admin-categories">
+        <div class="admin-header"><h1>Категории</h1><button class="btn btn-primary">+ Добавить категорию</button></div>
+        <div class="admin-card">
+          <div class="admin-card-body" style="padding:0">
+            <table class="admin-table">
+              <thead><tr><th>Название</th><th>Slug</th><th>Кол-во товаров</th><th>Действия</th></tr></thead>
+              <tbody>
+                <tr><td>Флоу-пак машины</td><td>flowpack</td><td>48</td><td><button class="btn btn-sm btn-outline">Изменить</button></td></tr>
+                <tr><td>Вертикальные ВФФУ</td><td>vertical</td><td>53</td><td><button class="btn btn-sm btn-outline">Изменить</button></td></tr>
+                <tr><td>Вакуумные упаковщики</td><td>vacuum</td><td>67</td><td><button class="btn btn-sm btn-outline">Изменить</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ═══════════════════════════════════════════════════ -->
+<footer id="main-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:white"><div class="logo-icon">П</div>Пак<span class="logo-accent">Про</span></div>
+        <p>Профессиональное упаковочное оборудование и расходные материалы. Поставки по всей России с 2009 года.</p>
+        <div class="social-links">
+          <a href="https://wa.me/79001234567" class="social-btn" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)" target="_blank">💬</a>
+          <a href="https://t.me/packpro" class="social-btn" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)" target="_blank">✈️</a>
+          <a href="#" class="social-btn" style="background:rgba(255,255,255,0.05);border-color:rgba(255,255,255,0.1)">🎥</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Каталог</h4>
+        <ul>
+          <li><a href="#" onclick="showCatalogCategory('flowpack')">Флоу-пак машины</a></li>
+          <li><a href="#" onclick="showCatalogCategory('vertical')">Вертикальные ВФФУ</a></li>
+          <li><a href="#" onclick="showCatalogCategory('vacuum')">Вакуумные упаковщики</a></li>
+          <li><a href="#" onclick="showCatalogCategory('tray')">Запайщики лотков</a></li>
+          <li><a href="#" onclick="showCatalogCategory('consumables')">Расходные материалы</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Компания</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('about')">О нас</a></li>
+          <li><a href="#">Сертификаты</a></li>
+          <li><a href="#">Лизинг</a></li>
+          <li><a href="#">Дилерам</a></li>
+          <li><a href="#">Вакансии</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <div class="footer-contacts">
+          <div class="footer-contact"><span>📞</span><span><strong>8-800-555-00-99</strong> (бесплатно)</span></div>
+          <div class="footer-contact"><span>📧</span><span>info@packpro.ru</span></div>
+          <div class="footer-contact"><span>📍</span><span>Москва, ш. Энтузиастов, 56</span></div>
+          <div class="footer-contact"><span>🕐</span><span>Пн–Пт 9:00–18:00</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2009–2026 ПакПро. Все права защищены.</span>
+      <div style="display:flex;gap:20px">
+        <a href="#">Политика конфиденциальности</a>
+        <a href="#">Карта сайта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <a href="https://wa.me/79001234567" class="float-btn float-wa" title="WhatsApp" target="_blank">💬</a>
+  <a href="https://t.me/packpro_bot" class="float-btn float-tg" title="Telegram" target="_blank">✈️</a>
+  <button class="float-btn float-call" title="Обратный звонок" onclick="openModal('callback')">📞</button>
+</div>
+
+<!-- MODAL OVERLAY -->
+<div id="modal-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:3000;align-items:center;justify-content:center;padding:20px" onclick="closeModal(event)">
+  <div id="modal-box" style="background:white;border-radius:20px;padding:40px;max-width:480px;width:100%;position:relative;animation:fadeInUp .3s ease">
+    <button onclick="closeModalDirect()" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:22px;cursor:pointer;color:var(--c-text-muted)">✕</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════
+const PRODUCTS = [
+  { id:1, name:'Горизонтальная упаковочная машина DXDZ-600D', model:'DXDZ-600D', cat:'Флоу-пак машины', catKey:'flowpack', badge:'Хит', price:'от 450 000 ₽', img:'https://hmru.ru/upload/iblock/a06/rupr6kqsevhvt96dy2g4o443jgzuiytx/DXDZ_350B.jpg', spec:'До 180 уп/мин • Ширина плёнки до 600 мм', purpose:['конфеты','маркетплейсы','штучные товары'], keywords:['флоу-пак','flow-pack','горизонтальная','автоматическая'], features:['Производительность до 180 уп/мин','Ширина плёнки до 600 мм','Датчик фотометки','Сенсорный дисплей'], specs:[['Производительность','до 180 уп/мин'],['Ширина плёнки','до 600 мм'],['Мощность','2.2 кВт'],['Вес','280 кг'],['Напряжение','380 В']] },
+  { id:2, name:'Автоматическая горизонтальная машина DXDZ-250D', model:'DXDZ-250D', cat:'Флоу-пак машины', catKey:'flowpack', badge:'Новинка', price:'от 280 000 ₽', img:'https://hmru.ru/upload/iblock/504/l8701tyyjo1u3xqzjxc7wzhd2b7w94mc/DXDZ_250B.jpg', spec:'До 120 уп/мин • Длина 120–280 мм', purpose:['хлеб','булочки','маркетплейсы'], keywords:['флоу-пак','горизонтальная','мини'], features:['До 120 уп/мин','Длина упаковки 120–280 мм','Один нож','Компактный формат'] , specs:[['Производительность','до 120 уп/мин'],['Длина упаковки','120–280 мм'],['Ширина плёнки','до 400 мм'],['Мощность','1.5 кВт']] },
+  { id:3, name:'Настольный вакуумный упаковщик HVC-510T', model:'HVC-510T', cat:'Вакуумные упаковщики', catKey:'vacuum', badge:'', price:'от 85 000 ₽', img:'https://hmru.ru/upload/iblock/2d8/1w8td745wge3u6vdznaliyfqr8xwozs0/nastolnyj_vakuumnyj_upakovshhik_hvc_510t2a_g_n-_16_.jpg', spec:'Камера 510×400 мм • Нержавеющий корпус', purpose:['мясо','рыба','сыр','готовые блюда'], keywords:['вакуум','запайщик','настольный'], features:['Камера 510×400 мм','Нержавеющая сталь','Газовая среда (опция)','Цифровое управление'], specs:[['Размер камеры','510×400 мм'],['Насос','21 м³/ч'],['Мощность','0.7 кВт'],['Вес','36 кг']] },
+  { id:4, name:'Напольный вакуумный упаковщик DZ-400/DC', model:'DZ-400/DC', cat:'Вакуумные упаковщики', catKey:'vacuum', badge:'Хит', price:'от 145 000 ₽', img:'https://hmru.ru/upload/iblock/867/inydt8js0bsgpao0xf2t735y7s2y8kp5/napolnyj_vakuumnyj_upakovshhik_dz_400dc_nerzh-_11_.jpg', spec:'2 камеры • До 400 циклов/час', purpose:['мясо','полуфабрикаты','сыры'], keywords:['вакуум','напольный','двухкамерный','DZ'], features:['Двойная камера','До 400 циклов/час','Нержавеющий корпус','Регулировка времени вакуума'], specs:[['Количество камер','2'],['Скорость','до 400 цикл/ч'],['Размер камеры','400×500 мм'],['Мощность насоса','21 м³/ч']] },
+  { id:5, name:'Ручной запайщик лотков HTS-210R', model:'HTS-210R', cat:'Запайщики лотков', catKey:'tray', badge:'', price:'от 35 000 ₽', img:'https://hmru.ru/upload/iblock/dcc/ppkip4yy25mjnxqku80aepo2084tj3ys/164ad358_86d5_11ef_b138_000c29e59c0e_d3170c29_8a08_11ef_b138_000c29e59c0e.jpg', spec:'210×148 мм • Нержавеющий / крашеный корпус', purpose:['салаты','нарезки','маркетплейсы'], keywords:['запайщик','лотков','ручной','HTS'], features:['Размер лотка 210×148 мм','Нержавеющий корпус','Простое управление','Малый вес'] , specs:[['Размер запаечной поверхности','210×148 мм'],['Температура','120–220°C'],['Мощность','0.35 кВт'],['Вес','6 кг']] },
+  { id:6, name:'Автоматическая машина HLNV-520', model:'HLNV-520', cat:'Вертикальные ВФФУ', catKey:'vertical', badge:'', price:'от 520 000 ₽', img:'https://hmru.ru/upload/iblock/6c6/y9u2wwe3kw8qu2ok47moj04sce2urwpt/494a336d_fad1_11ed_b12c_000c29e59c0e_d9a20045_3c53_11ef_b138_000c29e59c0e.jpg', spec:'С мультиголовочным дозатором • До 60 уп/мин', purpose:['чипсы','орехи','сухофрукты','кофе'], keywords:['вертикальная','вффу','дозатор','мультиголовочный'], features:['Мультиголовочный дозатор','До 60 уп/мин','Разные форматы пакетов','Сенсорное управление'], specs:[['Производительность','до 60 уп/мин'],['Точность дозирования','±0.5%'],['Диапазон дозирования','50–2000 г'],['Мощность','3.5 кВт']] },
+  { id:7, name:'Высокоскоростной термоусадочный тоннель BS-5030X', model:'BS-5030X', cat:'Термоусадочное', catKey:'shrink', badge:'', price:'от 180 000 ₽', img:'https://hmru.ru/upload/iblock/50c/m9fa5rb2j0ctp6cam0ytu0136ellz20l/5437484c_3fe3_11e9_8db4_ac1f6b1e022f_63c8cc26_950f_11ef_b138_000c29e59c0e.jpg', spec:'Скорость 20 м/мин • Рабочая зона 500×300 мм', purpose:['напитки','бытовая химия','групповая упаковка'], keywords:['термоусадка','тоннель','тепловой'], features:['Скорость 20 м/мин','Зона 500×300 мм','Регулировка температуры','Высокая скорость'], specs:[['Рабочая зона','500×300 мм'],['Скорость','до 20 м/мин'],['Температура','60–220°C'],['Мощность','7.5 кВт']] },
+  { id:8, name:'Автоматическая комбинированная машина HLWP-1300', model:'HLWP-1300', cat:'Вертикальные ВФФУ', catKey:'vertical', badge:'Хит', price:'от 890 000 ₽', img:'https://hmru.ru/upload/iblock/5b5/astai1qeczzsoblnw4ys7t7rqwgjeh8t/mashina_dlya_vzveshivaniya_i_upakovki_hlwp_1300.png', spec:'Взвешивание + упаковка • До 80 уп/мин', purpose:['замороженные продукты','орехи','конфеты','маркетплейсы'], keywords:['комбинированная','взвешивание','вертикальная','HLWP'], features:['Встроенные весы','До 80 уп/мин','Высокая точность ±1%','Автомат. подача'], specs:[['Производительность','до 80 уп/мин'],['Точность','±1%'],['Диапазон','50–5000 г'],['Мощность','5.5 кВт']] },
+];
+
+// Search knowledge base — includes synonyms and use-case mappings
+const SEARCH_KB = [
+  { type:'product', id:1 },
+  { type:'product', id:2 },
+  { type:'product', id:3 },
+  { type:'product', id:4 },
+  { type:'product', id:5 },
+  { type:'product', id:6 },
+  { type:'product', id:7 },
+  { type:'product', id:8 },
+  { type:'category', name:'Флоу-пак машины', key:'flowpack', icon:'🌀', desc:'Горизонтальная упаковка' },
+  { type:'category', name:'Вертикальные ВФФУ', key:'vertical', icon:'⬆️', desc:'Фасовка сыпучих и жидких' },
+  { type:'category', name:'Вакуумные упаковщики', key:'vacuum', icon:'🔵', desc:'Продление срока хранения' },
+  { type:'category', name:'Расходные материалы', key:'consumables', icon:'🎞', desc:'Плёнки, стреппинг, запчасти' },
+  { type:'use', name:'Упаковка конфет', key:'candy', cats:['flowpack','vertical'], icon:'🍬', desc:'Флоу-пак и ВФФУ' },
+  { type:'use', name:'Для маркетплейсов', key:'market', cats:['market'], icon:'🛒', desc:'Wildberries, Ozon, Яндекс.Маркет' },
+  { type:'use', name:'Упаковка мяса и рыбы', key:'meat', cats:['vacuum','tray'], icon:'🥩', desc:'Вакуумные упаковщики' },
+  { type:'use', name:'Сыпучие продукты', key:'bulk', cats:['vertical'], icon:'🌾', desc:'ВФФУ с дозатором' },
+  { type:'use', name:'Хлеб и выпечка', key:'bread', cats:['flowpack'], icon:'🥖', desc:'Флоу-пак машины' },
+];
+
+// Transliteration map for fuzzy search
+const TRANSLIT = {а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
+
+let currentPage = 'home';
+let catalogDisplayCount = 8;
+let filteredProducts = [...PRODUCTS];
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === page);
+  });
+  // Hide footer/header in admin
+  const isAdmin = page === 'admin';
+  document.getElementById('main-header').style.display = isAdmin ? 'none' : '';
+  document.getElementById('main-footer').style.display = isAdmin ? 'none' : '';
+  document.querySelector('.float-btns').style.display = isAdmin ? 'none' : '';
+  currentPage = page;
+  window.scrollTo(0, 0);
+  if (page === 'catalog') renderCatalog();
+  if (page === 'admin') {
+    document.getElementById('admin-date').textContent = new Date().toLocaleString('ru-RU');
+    renderAdminTable();
+  }
+  initReveal();
+}
+
+function showCatalogCategory(key) {
+  showPage('catalog');
+  // Uncheck all, check matching
+  document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
+  const catMap = { flowpack:'cat1', vertical:'cat2', vacuum:'cat3', tray:'cat4', shrink:'cat5', market:'cat6', consumables:'cat7' };
+  if (catMap[key]) document.getElementById(catMap[key]).checked = true;
+  filterProducts();
+}
+
+function showProductPage(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('product-breadcrumb').textContent = p.model;
+  document.getElementById('product-category').textContent = p.cat;
+  document.getElementById('product-title').textContent = p.name;
+  document.getElementById('product-desc').textContent = 'Профессиональное оборудование серии ' + p.model + ' — надёжное решение для автоматизации упаковочного процесса. ' + p.spec + '.';
+  document.getElementById('product-price').textContent = p.price;
+  document.getElementById('product-main-img').src = p.img;
+  document.getElementById('product-main-img').alt = p.name;
+  // Features
+  const fl = document.getElementById('product-features');
+  fl.innerHTML = (p.features || []).map(f => `<div class="feature-item">${f}</div>`).join('');
+  // Specs table
+  const st = document.getElementById('specs-table');
+  st.innerHTML = (p.specs || []).map(([k,v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join('');
+  // Full desc
+  document.getElementById('product-full-desc').innerHTML = `<p>Автоматическая упаковочная машина <strong>${p.model}</strong> — высокопроизводительное оборудование от проверенного производителя. Идеально для ${(p.purpose||[]).join(', ')}.</p><p>Надёжная конструкция, простая настройка и эксплуатация, доступные запасные части на складе.</p>`;
+  // Thumbs
+  const thumbs = document.getElementById('product-thumbs');
+  thumbs.innerHTML = Array(4).fill('').map((_, i) => `<div class="product-thumb ${i===0?'active':''}" onclick="switchThumb(this, '${p.img}')"><img src="${p.img}" alt="фото ${i+1}" onerror="this.style.display='none'"></div>`).join('');
+  showPage('product');
+}
+
+function switchThumb(el, src) {
+  document.querySelectorAll('.product-thumb').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('product-main-img').src = src;
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════
+// CATALOG & SEARCH
+// ═══════════════════════════════════════════════════
+function renderProductCard(p) {
+  return `<div class="product-card" onclick="showProductPage(${p.id})">
+    <div class="product-img">
+      ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'">
+    </div>
+    <div class="product-body">
+      <div class="product-cat">${p.cat}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-spec">${p.spec}</div>
+      <div class="product-footer">
+        <div class="product-price"><strong>${p.price}</strong>цена по запросу</div>
+        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation();openModal('kp')">КП →</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderHomeProducts() {
+  const el = document.getElementById('home-products');
+  if (!el) return;
+  el.innerHTML = PRODUCTS.slice(0, 4).map(renderProductCard).join('');
+}
+
+function renderCatalog() {
+  filterProducts();
+}
+
+function filterProducts() {
+  const checkedCats = ['cat1','cat2','cat3','cat4','cat5','cat6','cat7'].filter(id => document.getElementById(id)?.checked);
+  const catNames = { cat1:'Флоу-пак машины', cat2:'Вертикальные ВФФУ', cat3:'Вакуумные упаковщики', cat4:'Запайщики лотков', cat5:'Термоусадочное', cat6:'Для маркетплейсов', cat7:'Расходные материалы' };
+  const allowedCats = checkedCats.map(c => catNames[c]);
+  filteredProducts = PRODUCTS.filter(p => {
+    if (allowedCats.length > 0 && !allowedCats.includes(p.cat)) return false;
+    return true;
+  });
+  catalogDisplayCount = 8;
+  renderCatalogProducts();
+}
+
+function renderCatalogProducts() {
+  const el = document.getElementById('catalog-products');
+  const count = document.getElementById('catalog-count');
+  if (!el) return;
+  const toShow = filteredProducts.slice(0, catalogDisplayCount);
+  el.innerHTML = toShow.map(renderProductCard).join('');
+  if (count) count.textContent = filteredProducts.length;
+  const btn = document.getElementById('load-more-btn');
+  if (btn) btn.style.display = filteredProducts.length > catalogDisplayCount ? '' : 'none';
+}
+
+function loadMore() {
+  catalogDisplayCount += 8;
+  renderCatalogProducts();
+}
+
+function sortProducts(val) {
+  if (val === 'price-asc') filteredProducts.sort((a,b) => parseInt(a.price.replace(/\D/g,'')) - parseInt(b.price.replace(/\D/g,'')));
+  if (val === 'price-desc') filteredProducts.sort((a,b) => parseInt(b.price.replace(/\D/g,'')) - parseInt(a.price.replace(/\D/g,'')));
+  if (val === 'popular') filteredProducts.sort((a,b) => (b.badge === 'Хит' ? 1 : 0) - (a.badge === 'Хит' ? 1 : 0));
+  renderCatalogProducts();
+}
+
+function resetFilters() {
+  document.querySelectorAll('.filter-option input').forEach(cb => cb.checked = false);
+  document.getElementById('price-from').value = '';
+  document.getElementById('price-to').value = '';
+  filteredProducts = [...PRODUCTS];
+  renderCatalogProducts();
+}
+
+// ─── SMART SEARCH ───
+function translit(str) {
+  return str.toLowerCase().split('').map(c => TRANSLIT[c] || c).join('');
+}
+
+function fuzzyMatch(text, query) {
+  text = text.toLowerCase();
+  query = query.toLowerCase().trim();
+  if (!query) return false;
+  // Exact contains
+  if (text.includes(query)) return true;
+  // Translit
+  if (translit(text).includes(translit(query))) return true;
+  // Typo tolerance: allow 1 char diff for queries >= 4 chars
+  if (query.length >= 4) {
+    for (let i = 0; i < query.length; i++) {
+      const variant = query.slice(0, i) + query.slice(i + 1);
+      if (text.includes(variant)) return true;
+    }
+  }
+  return false;
+}
+
+function highlightMatch(text, query) {
+  if (!query) return text;
+  const idx = text.toLowerCase().indexOf(query.toLowerCase());
+  if (idx === -1) return text;
+  return text.slice(0, idx) + '<mark>' + text.slice(idx, idx + query.length) + '</mark>' + text.slice(idx + query.length);
+}
+
+function handleSearch(val) {
+  const clearBtn = document.getElementById('search-clear');
+  const dropdown = document.getElementById('search-dropdown');
+  if (clearBtn) clearBtn.style.display = val ? 'flex' : 'none';
+
+  if (!val || val.length < 2) {
+    dropdown.classList.remove('open');
+    filteredProducts = [...PRODUCTS];
+    renderCatalogProducts();
+    return;
+  }
+
+  const q = val.toLowerCase().trim();
+  const results = { products: [], categories: [], uses: [] };
+
+  SEARCH_KB.forEach(item => {
+    if (item.type === 'product') {
+      const p = PRODUCTS.find(x => x.id === item.id);
+      if (!p) return;
+      const searchText = [p.name, p.model, p.cat, ...(p.purpose||[]), ...(p.keywords||[])].join(' ');
+      if (fuzzyMatch(searchText, q)) results.products.push(p);
+    } else if (item.type === 'category') {
+      if (fuzzyMatch(item.name + ' ' + item.desc, q)) results.categories.push(item);
+    } else if (item.type === 'use') {
+      if (fuzzyMatch(item.name + ' ' + item.desc, q)) results.uses.push(item);
+    }
+  });
+
+  let html = '';
+  if (results.uses.length) {
+    html += `<div class="search-section-title">По назначению</div>`;
+    html += results.uses.map(u => `
+      <div class="search-item" onclick="showCatalogCategory('${u.cats[0]}');clearSearch()">
+        <div class="search-item-icon">${u.icon}</div>
+        <div class="search-item-text">
+          <div class="search-item-name">${highlightMatch(u.name, q)}</div>
+          <div class="search-item-sub">${u.desc}</div>
+        </div>
+      </div>`).join('');
+  }
+  if (results.categories.length) {
+    html += `<div class="search-section-title">Категории</div>`;
+    html += results.categories.map(c => `
+      <div class="search-item" onclick="showCatalogCategory('${c.key}');clearSearch()">
+        <div class="search-item-icon">${c.icon}</div>
+        <div class="search-item-text">
+          <div class="search-item-name">${highlightMatch(c.name, q)}</div>
+          <div class="search-item-sub">${c.desc}</div>
+        </div>
+      </div>`).join('');
+  }
+  if (results.products.length) {
+    html += `<div class="search-section-title">Товары</div>`;
+    html += results.products.slice(0, 5).map(p => `
+      <div class="search-item" onclick="showProductPage(${p.id});clearSearch()">
+        <div class="search-item-icon" style="overflow:hidden"><img src="${p.img}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none'"></div>
+        <div class="search-item-text">
+          <div class="search-item-name">${highlightMatch(p.name, q)}</div>
+          <div class="search-item-sub">${p.cat} · ${p.price}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  if (!html) {
+    html = `<div class="search-tip">🔍 По запросу «${val}» ничего не найдено. Попробуйте другое слово.</div>`;
+  } else {
+    html += `<div class="search-tip">⏎ Enter для поиска по всему каталогу</div>`;
+  }
+
+  dropdown.innerHTML = html;
+  dropdown.classList.add('open');
+
+  // Update catalog
+  filteredProducts = results.products.length ? results.products : [...PRODUCTS];
+  if (results.uses.length && !results.products.length) {
+    const cats = results.uses[0].cats;
+    filteredProducts = PRODUCTS.filter(p => cats.includes(p.catKey));
+  }
+  renderCatalogProducts();
+}
+
+function handleSearchKey(e) {
+  if (e.key === 'Escape') clearSearch();
+  if (e.key === 'Enter') document.getElementById('search-dropdown').classList.remove('open');
+}
+
+function clearSearch() {
+  const input = document.getElementById('search-input');
+  if (input) input.value = '';
+  const clearBtn = document.getElementById('search-clear');
+  if (clearBtn) clearBtn.style.display = 'none';
+  const dropdown = document.getElementById('search-dropdown');
+  if (dropdown) dropdown.classList.remove('open');
+  filteredProducts = [...PRODUCTS];
+  renderCatalogProducts();
+}
+
+document.addEventListener('click', e => {
+  const dd = document.getElementById('search-dropdown');
+  const sw = document.querySelector('.search-wrap');
+  if (dd && sw && !sw.contains(e.target)) dd.classList.remove('open');
+});
+
+// ═══════════════════════════════════════════════════
+// ADMIN
+// ═══════════════════════════════════════════════════
+function showAdminPane(pane) {
+  document.querySelectorAll('.admin-pane').forEach(p => p.classList.remove('active'));
+  const el = document.getElementById('admin-' + pane);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.admin-nav a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('onclick')?.includes(`'${pane}'`));
+  });
+}
+
+function renderAdminTable() {
+  const tbody = document.getElementById('admin-products-table');
+  if (!tbody) return;
+  tbody.innerHTML = PRODUCTS.map(p => `
+    <tr>
+      <td><img src="${p.img}" style="width:48px;height:40px;object-fit:cover;border-radius:6px" onerror="this.style.display='none'"></td>
+      <td><strong>${p.name}</strong><br><span style="font-size:12px;color:var(--c-text-muted)">${p.model}</span></td>
+      <td>${p.cat}</td>
+      <td>${p.price}</td>
+      <td><span style="color:var(--c-success);font-weight:600;font-size:13px">● В наличии</span></td>
+      <td><button class="btn btn-sm btn-outline" style="margin-right:6px">Изм.</button><button class="btn btn-sm" style="background:rgba(220,38,38,0.1);color:#dc2626;border:none">Удал.</button></td>
+    </tr>`).join('');
+}
+
+function addSpecRow() {
+  const editor = document.getElementById('specs-editor');
+  const row = document.createElement('div');
+  row.className = 'spec-row';
+  row.style.cssText = 'display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-bottom:10px';
+  row.innerHTML = `<input type="text" placeholder="Параметр" style="padding:9px 12px;border:1.5px solid var(--c-gray-light);border-radius:6px;font-size:14px"><input type="text" placeholder="Значение" style="padding:9px 12px;border:1.5px solid var(--c-gray-light);border-radius:6px;font-size:14px"><button onclick="this.closest('.spec-row').remove()" style="padding:9px 14px;background:rgba(220,38,38,0.1);color:#dc2626;border:none;border-radius:6px;cursor:pointer">✕</button>`;
+  editor.appendChild(row);
+}
+
+function saveProduct() {
+  const btn = event.target;
+  btn.textContent = '✅ Сохранено!';
+  btn.style.background = 'var(--c-success)';
+  setTimeout(() => { btn.textContent = '💾 Сохранить товар'; btn.style.background = ''; }, 2000);
+}
+
+function previewImages(input) {
+  const previews = document.getElementById('image-previews');
+  previews.innerHTML = '';
+  Array.from(input.files).forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.style.cssText = 'width:80px;height:60px;object-fit:cover;border-radius:8px;border:2px solid var(--c-border)';
+      previews.appendChild(img);
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// MODALS
+// ═══════════════════════════════════════════════════
+const MODAL_CONTENT = {
+  callback: `
+    <h3 style="font-size:1.3rem;font-weight:800;color:var(--c-primary);margin-bottom:8px">Обратный звонок</h3>
+    <p style="color:var(--c-text-muted);font-size:14px;margin-bottom:24px">Перезвоним в течение 5 минут в рабочее время</p>
+    <form onsubmit="submitModal(event)">
+      <div class="form-group"><label>Имя *</label><input type="text" placeholder="Ваше имя" required></div>
+      <div class="form-group"><label>Телефон *</label><input type="tel" placeholder="+7 (___) ___-__-__" required></div>
+      <div class="form-group"><label>Удобное время</label><select><option>Любое время</option><option>9:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option></select></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px">📞 Жду звонка</button>
+    </form>`,
+  kp: `
+    <h3 style="font-size:1.3rem;font-weight:800;color:var(--c-primary);margin-bottom:8px">Получить коммерческое предложение</h3>
+    <p style="color:var(--c-text-muted);font-size:14px;margin-bottom:24px">КП с ценами и условиями — за 2 часа</p>
+    <form onsubmit="submitModal(event)">
+      <div class="form-group"><label>Имя *</label><input type="text" required placeholder="Ваше имя"></div>
+      <div class="form-group"><label>Телефон *</label><input type="tel" required placeholder="+7 (___) ___-__-__"></div>
+      <div class="form-group"><label>Email *</label><input type="email" required placeholder="email@company.ru"></div>
+      <div class="form-group"><label>Комментарий</label><textarea placeholder="Уточните требования к оборудованию..."></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px">📄 Получить КП</button>
+    </form>`,
+  price: `
+    <h3 style="font-size:1.3rem;font-weight:800;color:var(--c-primary);margin-bottom:8px">Узнать актуальную цену</h3>
+    <p style="color:var(--c-text-muted);font-size:14px;margin-bottom:24px">Цены зависят от комплектации и объёма заказа</p>
+    <form onsubmit="submitModal(event)">
+      <div class="form-group"><label>Имя *</label><input type="text" required placeholder="Ваше имя"></div>
+      <div class="form-group"><label>Телефон *</label><input type="tel" required placeholder="+7"></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;padding:12px">💰 Узнать цену</button>
+    </form>`,
+};
+
+function openModal(type) {
+  const overlay = document.getElementById('modal-overlay');
+  const content = document.getElementById('modal-content');
+  content.innerHTML = MODAL_CONTENT[type] || '';
+  overlay.style.display = 'flex';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modal-overlay').style.display = 'none';
+}
+
+function submitModal(e) {
+  e.preventDefault();
+  document.getElementById('modal-content').innerHTML = `
+    <div style="text-align:center;padding:16px">
+      <div style="font-size:48px;margin-bottom:16px">✅</div>
+      <h3 style="color:var(--c-success);font-size:1.2rem;margin-bottom:8px">Заявка принята!</h3>
+      <p style="color:var(--c-text-muted)">Мы свяжемся с вами в течение 30 минут.</p>
+      <button class="btn btn-primary" style="margin-top:20px" onclick="closeModalDirect()">Закрыть</button>
+    </div>`;
+}
+
+function submitForm(e, formId) {
+  e.preventDefault();
+  if (formId === 'cta-form') {
+    document.getElementById('cta-form-container').style.display = 'none';
+    document.getElementById('cta-form-success').classList.add('show');
+  }
+  if (formId === 'contact-form') {
+    e.target.style.display = 'none';
+    document.getElementById('contact-form-success').classList.add('show');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// MOBILE MENU
+// ═══════════════════════════════════════════════════
+function toggleMenu() {
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ═══════════════════════════════════════════════════
+// SCROLL REVEAL
+// ═══════════════════════════════════════════════════
+function initReveal() {
+  const els = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  renderHomeProducts();
+  initReveal();
+});
+</script>
+</body>
+</html>
